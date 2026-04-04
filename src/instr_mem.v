@@ -1,4 +1,3 @@
-`timescale 1ns / 1ps
 
 module instruction_mem(
     input  wire        clk,

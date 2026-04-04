@@ -1,4 +1,3 @@
-`timescale 1ns / 1ps
 
 module PC(
     input [31:0]PC_in,

@@ -1,4 +1,3 @@
-`timescale 1ns / 1ps
 
 module MEM_WB_pipe_reg(
     input Clk,

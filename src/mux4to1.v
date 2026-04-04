@@ -1,5 +1,4 @@
 
-`timescale 1ns / 1ps
 
 
 module mux4to1(a, b, c, d, sel, y);
