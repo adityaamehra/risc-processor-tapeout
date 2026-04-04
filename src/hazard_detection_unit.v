@@ -1,3 +1,8 @@
+
+`timescale 1ns / 1ps
+
+
+
 module hazard_detection_unit(
     input [4:0]rs1_ID,
     input [4:0]rs2_ID,

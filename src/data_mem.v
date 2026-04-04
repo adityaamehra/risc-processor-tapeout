@@ -1,3 +1,6 @@
+`timescale 1ns / 1ps
+
+
 module data_memory(
     input Clk,
     input [31:0] address,

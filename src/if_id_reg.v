@@ -1,3 +1,9 @@
+
+`timescale 1ns / 1ps
+
+
+
+
 module IF_ID_pipe_reg(
     input Clk,
     input Reset,

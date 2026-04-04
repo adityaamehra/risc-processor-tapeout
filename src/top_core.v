@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 `default_nettype none
 `include "uart module/uart_rx.v"
 `include "uart module/uart_tx.v"

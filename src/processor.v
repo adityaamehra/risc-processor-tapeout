@@ -1,4 +1,5 @@
 `timescale 1ns / 1ps
+`include "pc_add.v"
 `include "adder.v"
 `include "alu_control_unit.v"
 `include "alu.v"

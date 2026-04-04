@@ -1,3 +1,5 @@
+`timescale 1ns / 1ps
+
 module instruction_mem(
     input  wire        clk,
     input  wire [31:0] read_addr,

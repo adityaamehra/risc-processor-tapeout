@@ -1,3 +1,6 @@
+`timescale 1ns / 1ps
+
+
 module ALU_control_unit(
     input [1:0] ALUOp,
     input [2:0] funct3,

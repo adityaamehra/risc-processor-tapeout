@@ -1,4 +1,5 @@
 // transmits 32-bit data LSB first with odd parity
+`timescale 1ns / 1ps
 module uart_tx #(
     parameter CLK_FREQ = 50_000_000,
     parameter BAUD_RATE = 115_200

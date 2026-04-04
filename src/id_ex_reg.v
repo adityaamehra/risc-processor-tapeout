@@ -1,3 +1,8 @@
+
+`timescale 1ns / 1ps
+
+
+
 module ID_EX_pipe_reg(
     input Clk,
     input Reset,
