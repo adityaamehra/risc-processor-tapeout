@@ -17,7 +17,7 @@ module register_file(
 reg [31:0] reg_files [31:0];
 integer i;
     
-always@(posedge Clk or negedge Reset) begin
+always@(posedge Clk) begin
     if(!Reset) begin
         for (i=0; i < 32;i = i + 1) begin
             reg_files[i] <= 32'd0;

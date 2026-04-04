@@ -40,7 +40,7 @@ module EX_MEM_pipe_reg(
     );
 
 
-always@(posedge Clk or negedge Reset) begin
+always@(posedge Clk) begin
     if(!Reset) begin
         PC_MEM <= 32'd0;
         funct3_MEM <= 3'd0;

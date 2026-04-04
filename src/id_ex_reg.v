@@ -62,7 +62,7 @@ module ID_EX_pipe_reg(
     output reg RegWrite_EX
     );
 
-always@(posedge Clk or negedge Reset) begin
+always@(posedge Clk) begin
     if(!Reset) begin
         PC_EX <= 32'd0;
         opcode_EX <= 7'd0;

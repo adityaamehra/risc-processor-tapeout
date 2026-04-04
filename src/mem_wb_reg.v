@@ -26,7 +26,7 @@ module MEM_WB_pipe_reg(
     output reg RegWrite_WB
     );
 
-always@(posedge Clk or negedge Reset) begin
+always@(posedge Clk) begin
     if(!Reset) begin
         PC_WB <= 32'd0;
         memory_data_WB <= 32'd0;
