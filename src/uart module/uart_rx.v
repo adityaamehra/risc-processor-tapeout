@@ -1,5 +1,5 @@
 // receives 32 bits of data LSB first with odd parity
-`timescale 1ns / 1ps
+
 module uart_rx #(
     parameter CLK_FREQ = 50_000_000,
     parameter BAUD_RATE = 115_200
@@ -11,7 +11,8 @@ module uart_rx #(
     output reg valid
 );
 
-    localparam CLKS_PER_BIT = CLK_FREQ / BAUD_RATE;
+    localparam CLKS_PER_BIT_32 = (CLK_FREQ / BAUD_RATE) - 1;
+    localparam [15:0] BAUD_LIMIT = CLKS_PER_BIT_32[15:0];
     localparam IDLE = 0, START = 1, DATA = 2, PARITY = 3, STOP = 4;
     
     reg [2:0] state;
@@ -37,7 +38,7 @@ module uart_rx #(
                 end
 
                 START: begin
-                    if (baud_cnt == (CLKS_PER_BIT / 2)) begin 
+                    if (baud_cnt == (BAUD_LIMIT / 2)) begin 
                         if (in == 0) begin
                             state <= DATA;
                             baud_cnt <= 0;
@@ -49,7 +50,7 @@ module uart_rx #(
                 end
 
                 DATA: begin
-                    if (baud_cnt == CLKS_PER_BIT - 1) begin
+                    if (baud_cnt == BAUD_LIMIT) begin
                         shift_reg <= {in, shift_reg[31:1]};
                         baud_cnt <= 0;
                         if (bit_cnt == 31)
@@ -61,7 +62,7 @@ module uart_rx #(
                 end
 
                 PARITY: begin
-                    if (baud_cnt == CLKS_PER_BIT - 1) begin
+                    if (baud_cnt == BAUD_LIMIT) begin
                         data_out <= shift_reg;
                         valid <= (in == ~(^shift_reg)); // Odd parity check
                         state <= STOP;
@@ -72,7 +73,7 @@ module uart_rx #(
 
                 STOP: begin
                     valid <= 0; // Terminate valid pulse
-                    if (baud_cnt == CLKS_PER_BIT - 1) begin
+                    if (baud_cnt == BAUD_LIMIT) begin
                         state <= IDLE;
                         baud_cnt <= 0;
                     end else 

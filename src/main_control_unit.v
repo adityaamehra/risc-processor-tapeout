@@ -74,6 +74,14 @@ always@(*) begin
         ALUSrcB = 1;
         WriteBackSel = 2'b00;
     end
+      default: begin
+        // drive all outputs to safe/no-op values
+        RegWrite = 0;
+        ALUOp = 2'b00;
+        ALUSrcA = 2'b00;
+        ALUSrcB = 0;
+        WriteBackSel = 2'b00;
+      end
     endcase
 end
   

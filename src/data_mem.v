@@ -12,15 +12,13 @@ module data_memory(
     output reg [31:0]ReadData
     );
 
-reg [31:0] memory [31:0];
-// initial begin
-//     $readmemh("data.mem",memory);
-// end
+reg [31:0] data_memory [31:0];
+
 
 // Read
 wire [31:0] word;
 
-assign word = memory[address[4:0]];
+assign word = data_memory[address[4:0]];
 
 always@(*) begin
     if(MemRead) begin
@@ -52,13 +50,13 @@ always@(posedge Clk) begin
     if(MemWrite) begin
         case(funct3)
             3'b000: begin  // SB
-                memory[address[4:0]] <= {word[31:8],write_data[7:0]};
+                data_memory[address[4:0]] <= {word[31:8],write_data[7:0]};
             end
             3'b001: begin  // SH
-                memory[address[4:0]] <= {word[31:16],write_data[15:0]};
+                data_memory[address[4:0]] <= {word[31:16],write_data[15:0]};
             end
             3'b010: begin  // SW
-                memory[address[4:0]] <= write_data; 
+                data_memory[address[4:0]] <= write_data; 
             end
             default:;
         endcase 

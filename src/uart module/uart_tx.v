@@ -1,5 +1,5 @@
 // transmits 32-bit data LSB first with odd parity
-`timescale 1ns / 1ps
+
 module uart_tx #(
     parameter CLK_FREQ = 50_000_000,
     parameter BAUD_RATE = 115_200
@@ -12,7 +12,8 @@ module uart_tx #(
     output reg  busy
 );
 
-    localparam CLKS_PER_BIT = CLK_FREQ / BAUD_RATE;
+    localparam CLKS_PER_BIT_32 = (CLK_FREQ / BAUD_RATE) - 1;
+    localparam [15:0] BAUD_LIMIT = CLKS_PER_BIT_32[15:0];
     localparam IDLE = 1'b0, SEND = 1'b1;
 
     wire parity_bit = ~(^in);
@@ -49,7 +50,7 @@ module uart_tx #(
 
                 SEND: begin
                     out_reg <= shift_reg[0];
-                    if (baud_cnt == CLKS_PER_BIT - 1) begin
+                    if (baud_cnt == BAUD_LIMIT) begin
                         baud_cnt <= 0;
                         shift_reg <= shift_reg >> 1;
                         if (bit_cnt == 34) begin

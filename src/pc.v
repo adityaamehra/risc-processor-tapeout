@@ -9,7 +9,7 @@ module PC(
     output reg [31:0]PC_out
     );
 
-always@(posedge Clk or negedge Reset) begin
+always@(posedge Clk) begin
     if(!Reset) begin
         PC_out <= 32'h00000000;
     end else if(PCWrite) begin
