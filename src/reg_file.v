@@ -8,10 +8,10 @@ module register_file(
     input RegWrite,
     
     output [31:0]read_data1,
-    output [31:0]read_data2,
+    output [31:0]read_data2
     
-    input  [4:0] debug_reg_select,
-    output [31:0] debug_reg_out
+    // input  [4:0] debug_reg_select,
+    // output [31:0] debug_reg_out
     );
 
 reg [31:0] registers [31:0];
@@ -35,5 +35,5 @@ assign read_data2 = (read_reg2 == 5'd0) ? 32'd0 :
                     (RegWrite && (write_reg == read_reg2) && (write_reg != 0)) ? data :
                     registers[read_reg2];
 
-assign debug_reg_out = registers[debug_reg_select];  
+// assign debug_reg_out = registers[debug_reg_select];  
 endmodule
