@@ -27,46 +27,46 @@ module processor(
     input uart_rx_valid,
     input processor_execution_bit,
     output reg [31:0] uart_tx_data,   
-    output reg uart_tx_start,
+    output reg uart_tx_start
     
-    // IF Stage Debug
-    output [31:0]PC_IF_debug,
-    output [31:0]instruction_IF_debug,
+    // // IF Stage Debug
+    // output [31:0]PC_IF_debug,
+    // output [31:0]instruction_IF_debug,
     
-    // ID Stage Debug
-    output [31:0]PC_ID_debug,
-    output [31:0]instruction_ID_debug,
-    output [31:0]immediate_ID_debug,
-    output [4:0]rs1_ID_debug,
-    output [4:0]rs2_ID_debug,
-    output [31:0]rs1_data_ID_debug,
-    output [31:0]rs2_data_ID_debug,
+    // // ID Stage Debug
+    // output [31:0]PC_ID_debug,
+    // output [31:0]instruction_ID_debug,
+    // output [31:0]immediate_ID_debug,
+    // output [4:0]rs1_ID_debug,
+    // output [4:0]rs2_ID_debug,
+    // output [31:0]rs1_data_ID_debug,
+    // output [31:0]rs2_data_ID_debug,
     
-    // EX Stage Debug
-    output [31:0]PC_EX_debug,
-    output [1:0]forward_A_debug,
-    output [1:0]forward_B_debug,
-    output [31:0]ALU_in_A_debug,
-    output [31:0]ALU_in_B_debug,
-    output [31:0]ALU_result_EX_debug,
-    output [4:0] rd_EX_debug,
-    output Branch_EX_debug,
+    // // EX Stage Debug
+    // output [31:0]PC_EX_debug,
+    // output [1:0]forward_A_debug,
+    // output [1:0]forward_B_debug,
+    // output [31:0]ALU_in_A_debug,
+    // output [31:0]ALU_in_B_debug,
+    // output [31:0]ALU_result_EX_debug,
+    // output [4:0] rd_EX_debug,
+    // output Branch_EX_debug,
     
-    // MEM Stage Debug
-    output [31:0]PC_MEM_debug,
-    output [31:0]ALU_result_MEM_debug,
-    output [31:0]memory_data_MEM_debug,
-    output [4:0] rd_MEM_debug,
-    output MemRead_MEM_debug,
-    output MemWrite_MEM_debug,
+    // // MEM Stage Debug
+    // output [31:0]PC_MEM_debug,
+    // output [31:0]ALU_result_MEM_debug,
+    // output [31:0]memory_data_MEM_debug,
+    // output [4:0] rd_MEM_debug,
+    // output MemRead_MEM_debug,
+    // output MemWrite_MEM_debug,
     
-    // WB Stage Debug
-    output [31:0]PC_WB_debug,
-    output [31:0]ALU_result_WB_debug,
-    output [31:0]memory_data_WB_debug,
-    output [31:0]write_data_debug,
-    output [4:0] rd_WB_debug,
-    output RegWrite_WB_debug
+    // // WB Stage Debug
+    // output [31:0]PC_WB_debug,
+    // output [31:0]ALU_result_WB_debug,
+    // output [31:0]memory_data_WB_debug,
+    // output [31:0]write_data_debug,
+    // output [4:0] rd_WB_debug,
+    // output RegWrite_WB_debug
     );
 
 // ============================================================
@@ -502,34 +502,34 @@ mux4to1#(32) WriteBack_Selection(
     );
                      
 // Debug Signals
-assign PC_IF_debug          = PC_IF;
-assign instruction_IF_debug = instruction_IF;
-assign PC_ID_debug          = PC_ID;
-assign instruction_ID_debug = instruction_ID;
-assign immediate_ID_debug   = immediate_ID; 
-assign rs1_ID_debug         = rs1_ID;  
-assign rs2_ID_debug         = rs2_ID; 
-assign rs1_data_ID_debug    = rs1_data_ID;
-assign rs2_data_ID_debug    = rs2_data_ID;
-assign PC_EX_debug          = PC_EX;
-assign ALU_result_EX_debug  = ALU_result_EX;
-assign rd_EX_debug          = rd_EX;
-assign Branch_EX_debug      = Branch_EX;
-assign ALU_in_A_debug       = ALU_A;
-assign ALU_in_B_debug       = ALU_B;
-assign forward_A_debug      = forward_A;
-assign forward_B_debug      = forward_B;
-assign PC_MEM_debug         = PC_MEM;
-assign ALU_result_MEM_debug = ALU_result_MEM;
-assign memory_data_MEM_debug= memory_data_MEM;
-assign rd_MEM_debug         = rd_MEM;
-assign MemRead_MEM_debug    = MemRead_MEM;
-assign MemWrite_MEM_debug   = MemWrite_MEM;
-assign PC_WB_debug          = PC_WB;
-assign ALU_result_WB_debug  = ALU_result_WB;
-assign memory_data_WB_debug = memory_data_WB;
-assign write_data_debug     = write_data;
-assign rd_WB_debug          = rd_WB;
-assign RegWrite_WB_debug    = RegWrite_WB;
+// assign PC_IF_debug          = PC_IF;
+// assign instruction_IF_debug = instruction_IF;
+// assign PC_ID_debug          = PC_ID;
+// assign instruction_ID_debug = instruction_ID;
+// assign immediate_ID_debug   = immediate_ID; 
+// assign rs1_ID_debug         = rs1_ID;  
+// assign rs2_ID_debug         = rs2_ID; 
+// assign rs1_data_ID_debug    = rs1_data_ID;
+// assign rs2_data_ID_debug    = rs2_data_ID;
+// assign PC_EX_debug          = PC_EX;
+// assign ALU_result_EX_debug  = ALU_result_EX;
+// assign rd_EX_debug          = rd_EX;
+// assign Branch_EX_debug      = Branch_EX;
+// assign ALU_in_A_debug       = ALU_A;
+// assign ALU_in_B_debug       = ALU_B;
+// assign forward_A_debug      = forward_A;
+// assign forward_B_debug      = forward_B;
+// assign PC_MEM_debug         = PC_MEM;
+// assign ALU_result_MEM_debug = ALU_result_MEM;
+// assign memory_data_MEM_debug= memory_data_MEM;
+// assign rd_MEM_debug         = rd_MEM;
+// assign MemRead_MEM_debug    = MemRead_MEM;
+// assign MemWrite_MEM_debug   = MemWrite_MEM;
+// assign PC_WB_debug          = PC_WB;
+// assign ALU_result_WB_debug  = ALU_result_WB;
+// assign memory_data_WB_debug = memory_data_WB;
+// assign write_data_debug     = write_data;
+// assign rd_WB_debug          = rd_WB;
+// assign RegWrite_WB_debug    = RegWrite_WB;
                    
 endmodule

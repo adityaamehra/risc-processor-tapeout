@@ -9,12 +9,12 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+We directly push the UART receiving into the instruction memory
 
 ## How to test
 
-Explain how to use your project
+UART into the core any program and it will output the data in a serial UART format
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+Nothing
