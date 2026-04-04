@@ -20,8 +20,7 @@
 module processor(
     input Clk,
     input Reset,
-    input [4:0]debug_reg_select,
-    output [31:0]debug_reg_out,
+ 
 
     input [31:0] uart_rx_data,
     input uart_rx_valid,
@@ -209,8 +208,8 @@ register_file registers(
     .RegWrite(RegWrite_WB),
     .read_data1(rs1_data_ID),
     .read_data2(rs2_data_ID),
-    .debug_reg_select(debug_reg_select),
-    .debug_reg_out(debug_reg_out)
+    .debug_reg_select(5'b0),   // debug_reg_select --- IGNORE ---
+    .debug_reg_out()
     );    
 
 // EX Stage
