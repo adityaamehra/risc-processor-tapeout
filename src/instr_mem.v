@@ -9,6 +9,7 @@ module instruction_mem(
 );
 
 reg [31:0] instruction_reg [0:31];
+wire _unused_iaddr = &{read_addr[31:7], read_addr[1:0], write_addr[31:7], write_addr[1:0], 1'b0};
 
 // Synchronous Write (Flip-Flop Inference)
 always @(posedge clk) begin

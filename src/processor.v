@@ -75,6 +75,7 @@ module processor(
 // collision occurs with the data_memory instance below.
 // ============================================================
 localparam UART_TX_MMIO_ADDR = 32'hFFFF_0000;
+wire _unused_proc = &{funct7_EX[6], funct7_EX[4:0], 1'b0};
 
 // UART RX write address handler
 reg[31:0] uart_write_addr;

@@ -14,6 +14,7 @@ module tt_um_risc_uart (
     input rst_n
 );
 
+    wire _unused = &{ena, uio_in, ui_in[7:2], 1'b0};
     assign uio_oe = 8'hFF;
     wire[31:0] rx_data;
     wire rx_valid;

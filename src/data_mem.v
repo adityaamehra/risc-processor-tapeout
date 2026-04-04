@@ -12,7 +12,7 @@ module data_memory(
     );
 
 reg [31:0] data_memory [31:0];
-
+wire _unused_addr = &{address[31:5], 1'b0};
 
 // Read
 wire [31:0] word;

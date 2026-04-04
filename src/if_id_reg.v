@@ -1,8 +1,3 @@
-
-
-
-
-
 module IF_ID_pipe_reg(
     input Clk,
     input Reset,
@@ -15,7 +10,7 @@ module IF_ID_pipe_reg(
     output reg [31:0]IR_ID
     );
 
-always@(posedge Clk or negedge Reset) begin
+always@(posedge Clk) begin
     if(!Reset) begin
         PC_ID <= 32'd0;
         IR_ID <= 32'd0;
